@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forma.local/schemas/course.schema.json",
+  "title": "Forma course package",
+  "type": "object",
+  "required": ["schemaVersion", "course", "modules", "assets"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "course": {
+      "type": "object",
+      "required": ["id", "version", "slug", "status", "defaultLocale", "title"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "version": { "$ref": "#/$defs/version" }, "slug": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["draft", "review", "published", "archived"] }, "defaultLocale": { "type": "string", "minLength": 2 },
+        "title": { "$ref": "#/$defs/nonEmpty" }, "subtitle": { "type": "string" }, "description": { "type": "string" }, "instrument": { "type": "string" },
+        "level": { "type": "object", "required": ["minimum", "maximum"], "properties": { "minimum": { "type": "string" }, "maximum": { "type": "string" } } }
+      }
+    },
+    "settings": { "type": "object" },
+    "modules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/module" } },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+    "library": { "type": "object" }, "glossary": { "type": "object" }, "migrations": { "type": "array" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "asset": { "type": "object", "required": ["id", "type", "src", "mimeType"], "properties": { "id": { "$ref": "#/$defs/id" }, "type": { "enum": ["audio", "image", "video", "musicxml", "document"] }, "src": { "$ref": "#/$defs/nonEmpty" }, "mimeType": { "$ref": "#/$defs/nonEmpty" } } },
+    "module": {
+      "type": "object", "required": ["id", "type", "order", "title", "learningObjectives", "units"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "type": { "const": "module" }, "order": { "type": "integer", "minimum": 1 }, "title": { "$ref": "#/$defs/nonEmpty" }, "summary": { "type": "string" }, "learningObjectives": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nonEmpty" } }, "prerequisites": { "type": "array" }, "units": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unit" } } }
+    },
+    "unit": { "type": "object", "required": ["id", "type", "title", "lessons"], "properties": { "id": { "$ref": "#/$defs/id" }, "type": { "const": "unit" }, "title": { "$ref": "#/$defs/nonEmpty" }, "summary": { "type": "string" }, "lessons": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/lesson" } } } },
+    "lesson": { "type": "object", "required": ["id", "type", "title", "estimatedMinutes", "objectives", "blocks", "completion"], "properties": { "id": { "$ref": "#/$defs/id" }, "type": { "const": "lesson" }, "title": { "$ref": "#/$defs/nonEmpty" }, "subtitle": { "type": "string" }, "estimatedMinutes": { "type": "integer", "minimum": 1 }, "difficulty": { "type": "string" }, "objectives": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nonEmpty" } }, "blocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } }, "completion": { "type": "object", "required": ["strategy"], "properties": { "strategy": { "enum": ["all-required", "manual"] }, "requiredBlockIds": { "type": "array", "items": { "$ref": "#/$defs/id" } } } } } },
+    "blockBase": { "type": "object", "required": ["id", "type"], "properties": { "id": { "$ref": "#/$defs/id" }, "type": { "$ref": "#/$defs/nonEmpty" }, "required": { "type": "boolean" }, "visibility": { "type": "object" }, "referenceIds": { "type": "array", "items": { "$ref": "#/$defs/id" } } } },
+    "block": { "oneOf": [
+      { "$ref": "#/$defs/heading" }, { "$ref": "#/$defs/text" }, { "$ref": "#/$defs/callout" }, { "$ref": "#/$defs/divider" }, { "$ref": "#/$defs/table" }, { "$ref": "#/$defs/comparison" }, { "$ref": "#/$defs/fretboard" }, { "$ref": "#/$defs/chordDiagram" }, { "$ref": "#/$defs/tablature" }, { "$ref": "#/$defs/audio" }, { "$ref": "#/$defs/backingTrack" }, { "$ref": "#/$defs/metronome" }, { "$ref": "#/$defs/timer" }, { "$ref": "#/$defs/practice" }, { "$ref": "#/$defs/quiz" }, { "$ref": "#/$defs/selfAssessment" }, { "$ref": "#/$defs/checklist" }, { "$ref": "#/$defs/unknownBlock" }
+    ] },
+    "unknownBlock": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "properties": { "type": { "not": { "enum": ["heading", "text", "callout", "divider", "table", "comparison", "fretboard", "chord-diagram", "tablature", "audio", "backing-track", "metronome", "timer", "practice", "quiz", "self-assessment", "checklist"] } } } }] },
+    "heading": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "heading" }, "content": { "type": "object", "required": ["level", "text"], "properties": { "level": { "enum": [2, 3, 4] }, "text": { "$ref": "#/$defs/nonEmpty" } } } } }] },
+    "text": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "text" }, "content": { "type": "object", "required": ["format", "body"], "properties": { "format": { "const": "markdown" }, "body": { "$ref": "#/$defs/nonEmpty" } } } } }] },
+    "callout": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "callout" }, "content": { "type": "object", "required": ["variant", "title", "body"], "properties": { "variant": { "enum": ["note", "tip", "insight", "important", "warning", "common-mistake", "listen-for"] }, "title": { "$ref": "#/$defs/nonEmpty" }, "body": { "$ref": "#/$defs/nonEmpty" } } } } }] },
+    "divider": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "properties": { "type": { "const": "divider" } } }] },
+    "table": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "table" }, "content": { "type": "object", "required": ["columns", "rows"], "properties": { "columns": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["key", "label"] } }, "rows": { "type": "array", "items": { "type": "object" } } } } } }] },
+    "comparison": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "comparison" }, "content": { "type": "object", "required": ["layout", "items"], "properties": { "layout": { "enum": ["side-by-side", "stacked"] }, "items": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["label"] } } } } } }] },
+    "fretboard": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "fretboard" }, "content": { "type": "object", "required": ["fretRange", "tonic", "collection"], "properties": { "fretRange": { "type": "object", "required": ["from", "to"], "properties": { "from": { "type": "integer", "minimum": 0 }, "to": { "type": "integer", "minimum": 1 } } }, "tonic": { "$ref": "#/$defs/nonEmpty" }, "collection": { "type": "object", "required": ["type"], "properties": { "type": { "enum": ["scale", "mode", "arpeggio"] }, "formula": { "type": "array", "items": { "type": "string" } }, "referenceId": { "$ref": "#/$defs/id" } } } } } } }] },
+    "chordDiagram": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "chord-diagram" }, "content": { "type": "object", "required": ["name", "frets"], "properties": { "name": { "$ref": "#/$defs/nonEmpty" }, "frets": { "type": "array", "minItems": 4, "items": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "const": "x" }] } } } } } }] },
+    "tablature": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "tablature" }, "content": { "type": "object", "required": ["instrument", "tuning"], "properties": { "instrument": { "const": "guitar" }, "tuning": { "type": "array", "minItems": 4, "items": { "type": "string" } }, "text": { "type": "string" }, "measures": { "type": "array" }, "assetId": { "$ref": "#/$defs/id" } } } } }] },
+    "audio": { "allOf": [{ "$ref": "#/$defs/mediaBlock" }, { "properties": { "type": { "const": "audio" } } }] },
+    "backingTrack": { "allOf": [{ "$ref": "#/$defs/mediaBlock" }, { "properties": { "type": { "const": "backing-track" } } }] },
+    "mediaBlock": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "enum": ["audio", "backing-track"] }, "content": { "type": "object", "required": ["assetId", "title"], "properties": { "assetId": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/nonEmpty" } } } } }] },
+    "metronome": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "metronome" }, "content": { "type": "object", "required": ["initialBpm", "minimumBpm", "maximumBpm"], "properties": { "initialBpm": { "type": "integer" }, "minimumBpm": { "type": "integer" }, "maximumBpm": { "type": "integer" } } } } }] },
+    "timer": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "timer" }, "content": { "type": "object", "required": ["durationSeconds", "title"], "properties": { "durationSeconds": { "type": "integer", "minimum": 1 }, "title": { "$ref": "#/$defs/nonEmpty" } } } } }] },
+    "practice": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "practice" }, "content": { "type": "object", "required": ["title", "successCriteria"], "properties": { "title": { "$ref": "#/$defs/nonEmpty" }, "instructions": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" } }, "steps": { "type": "array" }, "successCriteria": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nonEmpty" } } } } } }] },
+    "quiz": {
+      "allOf": [
+        { "$ref": "#/$defs/blockBase" },
+        {
+          "type": "object", "required": ["content"],
+          "properties": {
+            "type": { "const": "quiz" },
+            "content": {
+              "type": "object", "required": ["questions", "passingScore"],
+              "properties": {
+                "passingScore": { "type": "number", "minimum": 0, "maximum": 100 },
+                "questions": {
+                  "type": "array", "minItems": 1,
+                  "items": {
+                    "type": "object", "required": ["id", "type", "prompt", "options", "correctOptionIds"],
+                    "properties": {
+                      "id": { "$ref": "#/$defs/id" }, "type": { "enum": ["single-choice", "multiple-choice"] },
+                      "prompt": { "$ref": "#/$defs/nonEmpty" }, "options": { "type": "array", "minItems": 2 },
+                      "correctOptionIds": { "type": "array", "minItems": 1 }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "selfAssessment": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "self-assessment" }, "content": { "type": "object", "required": ["prompt", "scale"], "properties": { "prompt": { "$ref": "#/$defs/nonEmpty" }, "scale": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["value", "label"] } } } } } }] },
+    "checklist": { "allOf": [{ "$ref": "#/$defs/blockBase" }, { "type": "object", "required": ["content"], "properties": { "type": { "const": "checklist" }, "content": { "type": "object", "required": ["items"], "properties": { "items": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "label"] } } } } } }] }
+  }
+}

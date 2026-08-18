@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forma — Estudo de guitarra</title>
+  <meta name="description" content="Prova de conceito visual para uma plataforma de estudo musical orientada por JSON." />
+  <script>
+    (() => {
+      const saved = localStorage.getItem('forma-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('theme-dark', saved ? saved === 'dark' : prefersDark);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: 'rgb(var(--ink) / <alpha-value>)',
+            paper: 'rgb(var(--paper) / <alpha-value>)',
+            spruce: 'rgb(var(--spruce) / <alpha-value>)',
+            copper: 'rgb(var(--copper) / <alpha-value>)',
+            mist: 'rgb(var(--mist) / <alpha-value>)',
+            chalk: 'rgb(var(--chalk) / <alpha-value>)'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            body: ['Manrope', 'system-ui', 'sans-serif'],
+            utility: ['IBM Plex Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+  <div class="min-h-screen lg:grid lg:grid-cols-[272px_1fr]">
+    <aside class="sidebar border-b border-ink/10 bg-chalk lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+      <div class="flex h-full flex-col">
+        <header class="flex items-center justify-between px-5 py-5 lg:px-7 lg:py-7">
+          <a href="#" class="group flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper">
+            <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span>
+              <strong class="font-display text-2xl font-semibold leading-none">Forma</strong>
+              <span class="mt-1 block font-utility text-[9px] uppercase tracking-[.22em] text-ink/45">Estudo musical</span>
+            </span>
+          </a>
+          <button id="menuButton" class="icon-button lg:hidden" aria-label="Abrir menu" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </header>
+
+        <nav id="mobileNav" class="hidden flex-1 px-4 pb-5 lg:block lg:px-5" aria-label="Navegação principal">
+          <p class="nav-label">Seu caminho</p>
+          <a class="nav-link active" href="#lesson"><span class="nav-icon">⌁</span><span>Continuar estudando</span></a>
+          <a class="nav-link" href="#map"><span class="nav-icon">◎</span><span>Mapa do curso</span></a>
+          <a class="nav-link" href="#practice"><span class="nav-icon">◒</span><span>Prática</span><span class="ml-auto rounded-full bg-copper/15 px-2 py-0.5 font-utility text-[10px] text-copper">3</span></a>
+          <a class="nav-link" href="#library"><span class="nav-icon">⌘</span><span>Biblioteca</span></a>
+
+          <div class="my-6 h-px bg-ink/10"></div>
+          <p class="nav-label">Curso atual</p>
+          <div class="px-3 py-2">
+            <div class="flex items-end justify-between gap-4">
+              <span class="text-sm font-semibold">Liberdade no braço</span>
+              <span class="font-utility text-[10px] text-ink/50">38%</span>
+            </div>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-mist"><div class="h-full w-[38%] rounded-full bg-spruce"></div></div>
+          </div>
+
+          <ol class="mt-4 space-y-1" aria-label="Módulos do curso">
+            <li class="module-row done"><span>01</span><p>Conhecer o braço</p><b>✓</b></li>
+            <li class="module-row done"><span>02</span><p>Tríades</p><b>✓</b></li>
+            <li class="module-row"><span>03</span><p>CAGED</p><b>2/5</b></li>
+            <li class="module-row current"><span>04</span><p>Pentatônicas</p><b>3/8</b></li>
+            <li class="module-row locked"><span>05</span><p>Escala maior</p><b>—</b></li>
+            <li class="module-row locked"><span>06</span><p>Arpejos</p><b>—</b></li>
+            <li class="module-row locked"><span>07</span><p>Modos</p><b>—</b></li>
+          </ol>
+        </nav>
+
+        <footer class="hidden border-t border-ink/10 p-5 lg:block">
+          <button class="flex w-full items-center gap-3 rounded-xl p-2 text-left transition hover:bg-mist/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper">
+            <span class="grid size-9 place-items-center rounded-full bg-spruce font-display text-sm text-white">M</span>
+            <span class="min-w-0"><strong class="block truncate text-sm">Matheus</strong><small class="text-xs text-ink/45">Sequência de 6 dias</small></span>
+            <span class="ml-auto text-ink/35">•••</span>
+          </button>
+        </footer>
+      </div>
+    </aside>
+
+    <main id="lesson" class="min-w-0">
+      <div class="border-b border-ink/10 bg-paper/90 backdrop-blur">
+        <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-3 md:px-8 lg:px-12">
+          <div class="flex items-center gap-3 font-utility text-[10px] uppercase tracking-[.14em] text-ink/45">
+            <span>Módulo 04</span><span class="text-copper">/</span><span>Aula 03 de 08</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="themeToggle" class="top-action theme-toggle" aria-label="Ativar modo noturno" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span class="hidden sm:inline">Noite</span></button>
+            <button class="top-action" aria-label="Adicionar aula aos favoritos">♡</button>
+            <button class="top-action" aria-label="Abrir anotações">Notas</button>
+          </div>
+        </div>
+      </div>
+
+      <article class="mx-auto max-w-[1320px] px-5 pb-24 pt-10 md:px-8 lg:px-12 lg:pt-14">
+        <header class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-end">
+          <div>
+            <p class="eyebrow">Pentatônica · navegação diagonal</p>
+            <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.75rem,6vw,6.4rem)] font-medium leading-[.9] tracking-[-.045em]">
+              Saia do shape<br><em class="font-medium text-copper">sem se perder.</em>
+            </h1>
+            <p class="mt-6 max-w-2xl text-base leading-7 text-ink/65 md:text-lg md:leading-8">Hoje você vai transformar cinco desenhos isolados em uma única rota melódica pelo braço — ouvindo os graus, não perseguindo casas.</p>
+          </div>
+          <div class="lesson-intent">
+            <span class="font-utility text-[10px] uppercase tracking-[.15em] text-ink/45">Ao terminar</span>
+            <p class="mt-2 text-sm font-semibold leading-6">Você conecta três regiões de A menor pentatônica sem interromper a frase.</p>
+            <div class="mt-4 flex gap-4 font-utility text-[10px] uppercase tracking-wider text-ink/50"><span>24 min</span><span>Intermediário</span></div>
+          </div>
+        </header>
+
+        <section class="mt-14 overflow-hidden rounded-[28px] bg-ink text-white shadow-[0_24px_80px_rgba(25,32,29,.14)] md:mt-20" aria-labelledby="fretboard-title">
+          <div class="flex flex-col gap-5 border-b border-white/10 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-8">
+            <div>
+              <p class="font-utility text-[9px] uppercase tracking-[.18em] text-white/40">Mapa vivo</p>
+              <h2 id="fretboard-title" class="mt-1 font-display text-2xl">A menor pentatônica</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Forma de exibir as notas">
+              <button class="view-chip active" data-label-mode="degree">Graus</button>
+              <button class="view-chip" data-label-mode="note">Notas</button>
+              <button class="view-chip" data-label-mode="route">Rota</button>
+            </div>
+          </div>
+
+          <div class="p-4 md:p-8">
+            <div class="fretboard-wrap" aria-label="Braço interativo de guitarra">
+              <div class="fret-numbers" aria-hidden="true"><span></span><span>5</span><span>7</span><span>9</span><span>12</span><span>15</span><span>17</span></div>
+              <div id="fretboard" class="fretboard"></div>
+            </div>
+            <div class="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div class="flex flex-wrap items-center gap-4 text-xs text-white/55">
+                <span class="legend"><i class="root-dot"></i>Tônica</span>
+                <span class="legend"><i class="tone-dot"></i>Nota da escala</span>
+                <span class="legend"><i class="route-dot"></i>Rota sugerida</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="playRoute" class="play-button"><span>▶</span> Ouvir rota</button>
+                <button id="resetRoute" class="ghost-button">Limpar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="mt-12 grid gap-10 xl:grid-cols-[minmax(0,1fr)_330px]">
+          <div class="space-y-10">
+            <section class="content-panel" aria-labelledby="understand-title">
+              <div class="section-marker">Entenda</div>
+              <div>
+                <h2 id="understand-title" class="font-display text-3xl font-medium tracking-tight md:text-4xl">Um shape é uma fotografia. A frase é o caminho.</h2>
+                <p class="mt-5 text-[15px] leading-7 text-ink/70">A pentatônica de A menor continua sendo <strong>A · C · D · E · G</strong>. O que muda aqui não é o material, mas a direção: em vez de subir e descer dentro de uma moldura, você atravessa regiões seguindo uma intenção melódica.</p>
+                <blockquote class="mt-7 border-l-2 border-copper pl-5 font-display text-xl leading-8 text-spruce">Pense: “quero alcançar a próxima tônica”, não “agora vou para o shape 2”.</blockquote>
+              </div>
+            </section>
+
+            <section class="rounded-[24px] border border-ink/10 bg-chalk p-5 md:p-8" aria-labelledby="compare-title">
+              <div class="flex items-start justify-between gap-5">
+                <div><p class="eyebrow">Compare</p><h2 id="compare-title" class="mt-2 font-display text-3xl">Duas maneiras de atravessar</h2></div>
+                <span class="hidden rounded-full bg-mist px-3 py-1 font-utility text-[9px] uppercase tracking-widest text-ink/50 sm:block">Clique para ouvir</span>
+              </div>
+              <div class="mt-7 grid gap-4 md:grid-cols-2">
+                <button class="sound-card text-left" data-pattern="shape">
+                  <span class="sound-index">A</span><span class="sound-play">▶</span>
+                  <strong>Preso ao desenho</strong>
+                  <small>Movimento vertical previsível</small>
+                  <span class="mini-tab">5—8 · 5—8 · 5—7 · 5—7</span>
+                </button>
+                <button class="sound-card accent text-left" data-pattern="diagonal">
+                  <span class="sound-index">B</span><span class="sound-play">▶</span>
+                  <strong>Seguindo a direção</strong>
+                  <small>Movimento diagonal pelo braço</small>
+                  <span class="mini-tab">5—8—10 · 7—10 · 9—12</span>
+                </button>
+              </div>
+            </section>
+
+            <section id="practice" class="practice-card" aria-labelledby="practice-title">
+              <div class="practice-head">
+                <div>
+                  <p class="font-utility text-[9px] uppercase tracking-[.18em] text-white/45">Prática guiada · 08 minutos</p>
+                  <h2 id="practice-title" class="mt-2 font-display text-3xl text-white md:text-4xl">Três notas, uma direção</h2>
+                </div>
+                <div class="tempo-control">
+                  <button id="tempoDown" aria-label="Diminuir andamento">−</button>
+                  <span><strong id="tempoValue">64</strong><small>bpm</small></span>
+                  <button id="tempoUp" aria-label="Aumentar andamento">+</button>
+                </div>
+              </div>
+              <ol class="practice-steps">
+                <li><button class="step-check" aria-label="Marcar passo 1"></button><div><strong>Localize</strong><p>Encontre A, C e D em três regiões. Não toque ainda.</p></div><span>01</span></li>
+                <li><button class="step-check" aria-label="Marcar passo 2"></button><div><strong>Conecte</strong><p>Toque grupos de três, sempre terminando em outra região.</p></div><span>02</span></li>
+                <li><button class="step-check" aria-label="Marcar passo 3"></button><div><strong>Faça música</strong><p>Use a rota em uma frase com silêncio antes da resolução.</p></div><span>03</span></li>
+              </ol>
+              <div class="practice-footer">
+                <button id="startPractice" class="primary-light"><span>▶</span> Iniciar prática</button>
+                <span id="practiceStatus" class="font-utility text-[10px] uppercase tracking-widest text-white/45">0 de 3 passos</span>
+              </div>
+            </section>
+          </div>
+
+          <aside class="space-y-5 xl:sticky xl:top-8 xl:self-start">
+            <section class="rounded-[22px] border border-ink/10 bg-chalk p-5">
+              <div class="flex items-center justify-between"><p class="eyebrow">Nesta aula</p><span class="font-utility text-[10px] text-ink/45">3/5</span></div>
+              <ul class="mt-5 space-y-4">
+                <li class="lesson-check done"><i>✓</i><span>Ouvir a diferença</span></li>
+                <li class="lesson-check done"><i>✓</i><span>Entender a rota</span></li>
+                <li class="lesson-check done"><i>✓</i><span>Visualizar os graus</span></li>
+                <li class="lesson-check"><i></i><span>Concluir a prática</span></li>
+                <li class="lesson-check"><i></i><span>Registrar uma reflexão</span></li>
+              </ul>
+            </section>
+
+            <section class="rounded-[22px] bg-spruce p-5 text-white">
+              <p class="font-utility text-[9px] uppercase tracking-[.18em] text-white/45">Nota do professor</p>
+              <p class="mt-4 font-display text-xl leading-7">“Se a mão acelerar antes de você ouvir o destino, pare. Cante a próxima nota e recomece.”</p>
+              <button class="mt-5 text-xs font-semibold text-white/65 underline decoration-copper decoration-2 underline-offset-4 hover:text-white">Por que cantar ajuda?</button>
+            </section>
+
+            <section class="rounded-[22px] border border-ink/10 p-5">
+              <p class="eyebrow">Seu registro</p>
+              <label class="mt-4 block text-sm font-semibold" for="reflection">O que mudou no seu fraseado?</label>
+              <textarea id="reflection" class="mt-3 min-h-28 w-full resize-none rounded-xl border border-ink/10 bg-chalk p-3 text-sm leading-6 outline-none transition placeholder:text-ink/30 focus:border-copper focus:ring-2 focus:ring-copper/10" placeholder="Ex.: parei de voltar sempre para a quinta casa..."></textarea>
+              <button id="saveReflection" class="mt-3 w-full rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:bg-spruce focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper">Salvar reflexão</button>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="mt-16 flex flex-col gap-5 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <button class="text-left text-sm text-ink/55 transition hover:text-ink"><span class="block font-utility text-[9px] uppercase tracking-widest">Anterior</span><strong class="mt-1 block text-ink">Grupos de quatro</strong></button>
+          <button id="completeLesson" class="complete-button">Concluir aula <span>→</span></button>
+          <button class="text-right text-sm text-ink/55 transition hover:text-ink"><span class="block font-utility text-[9px] uppercase tracking-widest">Próxima</span><strong class="mt-1 block text-ink">Pentatônica em uma corda</strong></button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Reflexão salva</div>
+  <script src="app.js"></script>
+</body>
+</html>

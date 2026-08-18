@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forma.local/schemas/progress.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "courseId", "courseVersionStarted", "startedAt", "lastAccessedAt", "lessons", "blocks", "bookmarks", "notes", "practiceHistory", "events"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" }, "courseId": { "type": "string" }, "courseVersionStarted": { "type": "string" },
+    "startedAt": { "type": "string" }, "lastAccessedAt": { "type": "string" }, "lessons": { "type": "object" }, "blocks": { "type": "object" },
+    "bookmarks": { "type": "array" }, "notes": { "type": "array" }, "practiceHistory": { "type": "array" }, "events": { "type": "array" }
+  }
+}

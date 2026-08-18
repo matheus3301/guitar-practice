@@ -1,0 +1,48 @@
+@import '@fontsource/fraunces/latin-500.css';
+@import '@fontsource/fraunces/latin-500-italic.css';
+@import '@fontsource/fraunces/latin-600.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+:root {
+  color-scheme: light;
+  --color-ink: #1f1d1c;
+  --color-paper: #f3f5ef;
+  --color-chalk: #fbfcf8;
+  --color-surface-muted: #e4e4dc;
+  --color-carbon: #292d2b;
+  --color-fiesta: #b84034;
+  --color-fiesta-hover: #9f332a;
+  --color-on-fiesta: #fff;
+  --color-oxblood: #612720;
+  --color-line: rgb(31 29 28 / 12%);
+  --color-text-muted: #64615e;
+  --color-shadow: rgb(31 29 28 / 10%);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-utility: 'IBM Plex Mono', monospace;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #ebe9e2;
+  --color-paper: #111010;
+  --color-chalk: #181716;
+  --color-surface-muted: #2f2c2a;
+  --color-carbon: #2d2b2a;
+  --color-fiesta: #ef6856;
+  --color-fiesta-hover: #f47a68;
+  --color-on-fiesta: #111010;
+  --color-oxblood: #55211c;
+  --color-line: rgb(235 233 226 / 12%);
+  --color-text-muted: rgb(235 233 226 / 70%);
+  --color-shadow: rgb(0 0 0 / 32%);
+}

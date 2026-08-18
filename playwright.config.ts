@@ -1,0 +1,2 @@
+import { defineConfig, devices } from '@playwright/test';
+export default defineConfig({ testDir: './tests/e2e', outputDir: './test-results', use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' }, webServer: { command: 'node server.js dist 4173', port: 4173, reuseExistingServer: true }, projects: [{ name:'desktop', use:{ ...devices['Desktop Chrome'] } }, { name:'mobile-320', use:{ viewport:{ width:320,height:720 }, deviceScaleFactor:1, isMobile:true, hasTouch:true } }] });

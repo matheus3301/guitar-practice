@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.0.0",
+  "course": {
+    "id": "guitar-intermediate-to-advanced",
+    "version": "1.0.0",
+    "slug": "guitarra-intermediario-avancado",
+    "status": "published",
+    "defaultLocale": "pt-BR",
+    "title": "Formação do Guitarrista Intermediário ao Avançado",
+    "subtitle": "Do piloto automático à liberdade musical",
+    "description": "Uma formação integrada para enxergar o braço, compreender harmonia, desenvolver técnica a serviço do som e improvisar com intenção.",
+    "instrument": "electric-guitar",
+    "level": { "minimum": "intermediate", "maximum": "advanced" }
+  },
+  "settings": {
+    "navigation": { "progressionMode": "guided", "allowPreviewLockedContent": true, "allowManualLessonSelection": true },
+    "defaultInstrument": { "strings": 6, "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"], "fretCount": 22 },
+    "review": { "enabled": true, "strategy": "spaced-repetition", "intervalsDays": [1, 3, 7, 14, 30], "eligibleBlockTypes": ["quiz", "practice", "self-assessment"] }
+  },
+  "library": {
+    "scales": [
+      { "id": "scale-major", "name": "Escala maior", "formula": ["1", "2", "3", "4", "5", "6", "7"], "semitones": [0, 2, 4, 5, 7, 9, 11] },
+      { "id": "scale-minor-pentatonic", "name": "Pentatônica menor", "formula": ["1", "b3", "4", "5", "b7"], "semitones": [0, 3, 5, 7, 10] },
+      { "id": "scale-major-pentatonic", "name": "Pentatônica maior", "formula": ["1", "2", "3", "5", "6"], "semitones": [0, 2, 4, 7, 9] }
+    ],
+    "chords": [
+      { "id": "chord-major-triad", "name": "Tríade maior", "formula": ["1", "3", "5"] },
+      { "id": "chord-minor-triad", "name": "Tríade menor", "formula": ["1", "b3", "5"] },
+      { "id": "chord-dominant-seven", "name": "Dominante com sétima", "formula": ["1", "3", "5", "b7"] }
+    ],
+    "modes": [
+      { "id": "mode-dorian", "name": "Dórico", "formula": ["1", "2", "b3", "4", "5", "6", "b7"], "characteristicDegrees": ["6"] },
+      { "id": "mode-aeolian", "name": "Eólio", "formula": ["1", "2", "b3", "4", "5", "b6", "b7"], "characteristicDegrees": ["b6"] },
+      { "id": "mode-mixolydian", "name": "Mixolídio", "formula": ["1", "2", "3", "4", "5", "6", "b7"], "characteristicDegrees": ["b7"] }
+    ]
+  },
+  "glossary": { "terms": [
+    { "id": "term-interval", "term": "Intervalo", "shortDefinition": "Distância entre duas notas.", "definition": "Relação de altura entre duas notas; no braço, é uma função sonora que pode ser reconhecida em qualquer tonalidade." },
+    { "id": "term-voice-leading", "term": "Condução de vozes", "aliases": ["Voice leading"], "shortDefinition": "Movimento econômico entre acordes.", "definition": "Conexão entre acordes pelo menor movimento possível de cada voz." },
+    { "id": "term-target-note", "term": "Nota-alvo", "shortDefinition": "Destino melódico consciente.", "definition": "Nota escolhida em função do acorde e alcançada por uma frase com direção." }
+  ] },
+  "modules": [
+    {
+      "id": "module-fretboard", "type": "module", "order": 1, "title": "Conhecer o braço", "summary": "Troque a contagem de casas por referências sonoras e visuais.",
+      "learningObjectives": ["Localizar tônicas sem contar casas.", "Reconhecer oitavas e intervalos próximos.", "Navegar horizontal e verticalmente."],
+      "units": [{ "id": "unit-fretboard-foundations", "type": "unit", "title": "Referências fundamentais", "summary": "O braço como mapa de relações.", "lessons": [
+        {
+          "id": "lesson-natural-notes", "type": "lesson", "title": "Notas naturais como pontos de referência", "subtitle": "Você não precisa memorizar 132 casas: precisa construir uma rede confiável de âncoras.", "estimatedMinutes": 22, "difficulty": "intermediate", "objectives": ["Encontrar notas naturais nas cordas E e A em menos de três segundos.", "Transferir referências por oitavas."],
+          "blocks": [
+            { "id": "heading-fretboard-map", "type": "heading", "content": { "level": 2, "text": "O braço é um mapa de intervalos" } },
+            { "id": "text-fretboard-anchors", "type": "text", "content": { "format": "markdown", "body": "Comece pelas cordas **E** e **A**. Diga a nota antes de tocar e use as oitavas para confirmar, em vez de contar casa por casa." } },
+            { "id": "fretboard-c-major", "type": "fretboard", "content": { "title": "Notas de C maior", "tonic": "C", "fretRange": { "from": 0, "to": 12 }, "collection": { "type": "scale", "referenceId": "scale-major" }, "display": { "labelMode": "note", "rootEmphasis": true }, "controls": { "allowLabelModeChange": true, "allowPlayback": true } } },
+            { "id": "callout-fretboard-counting", "type": "callout", "content": { "variant": "common-mistake", "title": "Contar não é reconhecer", "body": "Se você sempre parte da casa zero, ainda não criou uma referência independente." } },
+            { "id": "practice-natural-note-sprints", "type": "practice", "required": true, "content": { "title": "Sprints de localização", "durationMinutes": 7, "tempo": { "start": 50, "minimum": 40, "maximum": 100, "increment": 2 }, "steps": [{ "id": "name", "title": "Nomeie", "description": "Escolha uma nota natural aleatória." }, { "id": "find", "title": "Encontre", "description": "Localize-a nas seis cordas sem contar." }, { "id": "sing", "title": "Confirme", "description": "Cante e toque cada ocorrência." }], "successCriteria": ["Responder em até três segundos.", "Usar pelo menos duas relações de oitava.", "Manter a mão relaxada."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-natural-note-sprints"] }
+        },
+        {
+          "id": "lesson-interval-grid", "type": "lesson", "title": "Enxergue intervalos a partir de qualquer tônica", "subtitle": "A mesma geometria ganha significado quando você ouve a função de cada nota.", "estimatedMinutes": 26, "difficulty": "intermediate", "objectives": ["Localizar terças, quartas, quintas e sétimas a partir de uma tônica.", "Cantar o intervalo antes de tocá-lo."],
+          "blocks": [
+            { "id": "table-intervals", "type": "table", "content": { "caption": "Distâncias essenciais", "columns": [{ "key": "degree", "label": "Grau" }, { "key": "semitones", "label": "Semitons" }, { "key": "sound", "label": "Pista sonora" }], "rows": [{ "degree": "b3", "semitones": "3", "sound": "cor menor" }, { "degree": "3", "semitones": "4", "sound": "cor maior" }, { "degree": "5", "semitones": "7", "sound": "estabilidade" }, { "degree": "b7", "semitones": "10", "sound": "tensão dominante" }] } },
+            { "id": "checklist-interval-grid", "type": "checklist", "required": true, "content": { "title": "Rede de intervalos", "items": [{ "id": "thirds", "label": "Encontrei terças maiores e menores em três cordas." }, { "id": "fifths", "label": "Encontrei quintas acima e abaixo da tônica." }, { "id": "sing-first", "label": "Cantei cada destino antes de tocar." }] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["checklist-interval-grid"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-triads", "type": "module", "order": 2, "title": "Tríades e inversões", "summary": "Veja acordes em grupos pequenos e conecte vozes pelo braço.",
+      "learningObjectives": ["Construir quatro qualidades de tríade.", "Tocar inversões nos principais grupos de cordas.", "Conduzir vozes com movimento mínimo."], "prerequisites": [{ "type": "module", "id": "module-fretboard", "requirement": "completed" }],
+      "units": [{ "id": "unit-triad-language", "type": "unit", "title": "Construção e condução", "lessons": [
+        {
+          "id": "lesson-triad-construction", "type": "lesson", "title": "Construa tríades pela fórmula", "subtitle": "A terça define a qualidade; a quinta confirma a estrutura.", "estimatedMinutes": 28, "difficulty": "intermediate", "objectives": ["Formar tríades maior, menor, diminuta e aumentada.", "Alterar a qualidade movendo uma única voz."],
+          "blocks": [
+            { "id": "table-triad-formulas", "type": "table", "content": { "columns": [{ "key": "quality", "label": "Qualidade" }, { "key": "formula", "label": "Fórmula" }, { "key": "c", "label": "Em C" }], "rows": [{ "quality": "Maior", "formula": "1 3 5", "c": "C E G" }, { "quality": "Menor", "formula": "1 b3 5", "c": "C Eb G" }, { "quality": "Diminuta", "formula": "1 b3 b5", "c": "C Eb Gb" }, { "quality": "Aumentada", "formula": "1 3 #5", "c": "C E G#" }] } },
+            { "id": "chord-c-major", "type": "chord-diagram", "content": { "name": "C", "frets": ["x", 3, 2, 0, 1, 0], "fingers": [null, 3, 2, 0, 1, 0], "notes": [null, "C", "E", "G", "C", "E"], "degrees": [null, "1", "3", "5", "1", "3"] } },
+            { "id": "tab-triad-123", "type": "tablature", "content": { "title": "C maior · três inversões", "instrument": "guitar", "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"], "timeSignature": "4/4", "tempo": 60, "text": "e|--3----8----12--|\nB|--5----8----13--|\nG|--5----9----12--|" } },
+            { "id": "quiz-triad-quality", "type": "quiz", "required": true, "content": { "questions": [{ "id": "question-third", "type": "single-choice", "prompt": "Qual grau transforma uma tríade maior em menor?", "options": [{ "id": "root", "label": "Tônica" }, { "id": "third", "label": "Terça" }, { "id": "fifth", "label": "Quinta" }], "correctOptionIds": ["third"], "feedback": { "correct": "A terça desce meio tom.", "incorrect": "Compare 1–3–5 com 1–b3–5." } }], "passingScore": 80, "attempts": { "maximum": null, "showAnswersAfterAttempt": true } } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["quiz-triad-quality"] }
+        },
+        {
+          "id": "lesson-triad-voice-leading", "type": "lesson", "title": "Conduza vozes sem saltos desnecessários", "subtitle": "O acorde seguinte costuma estar mais perto do que o shape completo sugere.", "estimatedMinutes": 32, "difficulty": "intermediate", "objectives": ["Conectar I–IV–V com tríades próximas.", "Ouvir cada voz interna."],
+          "blocks": [
+            { "id": "callout-voice-leading", "type": "callout", "content": { "variant": "insight", "title": "Siga cada voz", "body": "Toque lentamente e perceba quais notas ficam, sobem ou descem entre os acordes." } },
+            { "id": "practice-triad-voice-leading", "type": "practice", "required": true, "content": { "title": "I–IV–V sem abandonar a região", "durationMinutes": 10, "instructions": ["Escolha três cordas adjacentes.", "Encontre C, F e G na mesma região.", "Toque cada voz isoladamente.", "Crie um acompanhamento com dinâmica."], "configuration": { "tempo": { "start": 50, "target": 76, "increment": 2 }, "repetitions": 5, "keys": ["C", "G", "D", "A"] }, "successCriteria": ["Nenhuma voz salta mais do que o necessário.", "As notas soam juntas e limpas.", "A dinâmica sustenta a frase harmônica."] } },
+            { "id": "self-triad-relaxation", "type": "self-assessment", "required": true, "content": { "prompt": "Consigo ouvir e controlar cada voz da progressão?", "scale": [{ "value": 1, "label": "Ainda sigo shapes inteiros" }, { "value": 2, "label": "Vejo as vozes com pausa" }, { "value": 3, "label": "Conecto em várias regiões" }, { "value": 4, "label": "Uso musicalmente" }] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-triad-voice-leading", "self-triad-relaxation"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-caged", "type": "module", "order": 3, "title": "CAGED como mapa harmônico", "summary": "Use formas de acorde para localizar funções, tríades e extensões — não para colecionar escalas.",
+      "learningObjectives": ["Relacionar cinco formas à mesma harmonia.", "Extrair tríades e notas do acorde.", "Conectar regiões por condução de vozes."], "prerequisites": [{ "type": "module", "id": "module-triads", "requirement": "completed" }],
+      "units": [{ "id": "unit-caged-harmony", "type": "unit", "title": "Formas com função", "lessons": [
+        {
+          "id": "lesson-caged-chord-tones", "type": "lesson", "title": "Encontre o acorde dentro de cada forma", "subtitle": "CAGED organiza tônicas, terças e quintas antes de qualquer escala ao redor.", "estimatedMinutes": 30, "difficulty": "intermediate", "objectives": ["Mapear C maior em cinco regiões.", "Isolar as tríades agudas de cada forma."],
+          "blocks": [
+            { "id": "callout-caged-map", "type": "callout", "content": { "variant": "important", "title": "CAGED é mapa harmônico", "body": "Comece pelas notas do acorde. A escala só ganha direção quando se relaciona com a harmonia." } },
+            { "id": "comparison-caged-roles", "type": "comparison", "content": { "layout": "side-by-side", "title": "Forma ou função?", "items": [{ "id": "shape-only", "label": "Memorizar o desenho", "description": "Dedos repetem sem reconhecer graus", "tablature": "forma → forma" }, { "id": "harmony-map", "label": "Ler a harmonia", "description": "Tônica, terça e quinta orientam escolhas", "tablature": "1 → 3 → 5", "highlighted": true }] } },
+            { "id": "practice-caged-tones", "type": "practice", "required": true, "content": { "title": "Cinco regiões, um acorde", "durationMinutes": 9, "instructions": ["Toque C maior em cada forma.", "Nomeie tônica, terça e quinta.", "Extraia uma tríade nas três cordas agudas.", "Crie uma resposta melódica só com notas do acorde."], "successCriteria": ["Reconhecer graus sem consultar diagrama.", "Manter som limpo.", "Criar uma frase que resolve na terça ou tônica."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-caged-tones"] }
+        },
+        {
+          "id": "lesson-caged-extensions", "type": "lesson", "title": "Adicione sétimas e extensões ao mapa", "subtitle": "Uma nota adicionada muda a cor; o mapa básico continua visível.", "estimatedMinutes": 27, "difficulty": "intermediate", "objectives": ["Transformar tríades em maj7, m7 e 7.", "Ouvir a função da sétima."],
+          "blocks": [
+            { "id": "table-seventh-chords", "type": "table", "content": { "columns": [{ "key": "symbol", "label": "Acorde" }, { "key": "formula", "label": "Fórmula" }, { "key": "color", "label": "Cor" }], "rows": [{ "symbol": "maj7", "formula": "1 3 5 7", "color": "repouso sofisticado" }, { "symbol": "m7", "formula": "1 b3 5 b7", "color": "menor aberto" }, { "symbol": "7", "formula": "1 3 5 b7", "color": "tensão dominante" }] } },
+            { "id": "practice-caged-sevenths", "type": "practice", "required": true, "content": { "title": "A nota que muda a cor", "durationMinutes": 8, "instructions": ["Toque a tríade.", "Adicione a sétima.", "Retire e recoloque a nota.", "Cante a diferença."], "successCriteria": ["Identificar a sétima no acorde.", "Ouvir sua entrada.", "Aplicar em três regiões."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-caged-sevenths"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-pentatonics", "type": "module", "order": 4, "title": "Pentatônicas conectadas", "summary": "Transforme cinco shapes isolados em rotas melódicas com destinos harmônicos.",
+      "learningObjectives": ["Conectar shapes sem interromper a frase.", "Navegar diagonalmente e em uma corda.", "Resolver nas notas do acorde."], "prerequisites": [{ "type": "module", "id": "module-caged", "requirement": "completed" }],
+      "units": [{ "id": "unit-pentatonic-navigation", "type": "unit", "title": "Navegação pelo braço", "lessons": [
+        {
+          "id": "lesson-diagonal-navigation", "type": "lesson", "title": "Saia do shape sem se perder", "subtitle": "Transforme shapes isolados em uma rota melódica — ouvindo graus, não perseguindo casas.", "estimatedMinutes": 24, "difficulty": "intermediate", "objectives": ["Conectar três regiões de A menor pentatônica sem interromper a frase."],
+          "blocks": [
+            { "id": "text-shape-direction", "type": "text", "content": { "format": "markdown", "body": "Um **shape** é uma fotografia. A frase é o caminho. A pentatônica continua sendo `A C D E G`; o que muda é a direção." } },
+            { "id": "fretboard-a-minor-route", "type": "fretboard", "content": { "title": "A menor pentatônica", "tonic": "A", "fretRange": { "from": 5, "to": 17 }, "collection": { "type": "scale", "referenceId": "scale-minor-pentatonic" }, "display": { "labelMode": "degree", "showAllPositions": true, "rootEmphasis": true }, "controls": { "allowLabelModeChange": true, "allowPlayback": true } } },
+            { "id": "comparison-shape-direction", "type": "comparison", "content": { "layout": "side-by-side", "title": "Mude a direção", "items": [{ "id": "vertical", "label": "Preso ao shape", "description": "Movimento vertical previsível", "tablature": "5—8 · 5—8 · 5—7 · 5—7" }, { "id": "diagonal", "label": "Seguindo a direção", "description": "Movimento diagonal pelo braço", "tablature": "5—8—10 · 7—10 · 9—12", "highlighted": true }] } },
+            { "id": "practice-three-regions", "type": "practice", "required": true, "content": { "title": "Três notas, uma direção", "durationMinutes": 8, "tempo": { "start": 64, "minimum": 40, "maximum": 180, "increment": 2 }, "steps": [{ "id": "locate", "title": "Localize", "description": "Encontre A, C e D em três regiões sem tocar." }, { "id": "connect", "title": "Conecte", "description": "Toque grupos de três e termine em outra região." }, { "id": "music", "title": "Faça música", "description": "Use silêncio antes da resolução." }], "successCriteria": ["Conectar três regiões.", "Manter relaxamento.", "Resolver conscientemente na tônica."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-three-regions"] }
+        },
+        {
+          "id": "lesson-one-string-melody", "type": "lesson", "title": "Crie melodias em uma única corda", "subtitle": "Limitar a geometria libera o ouvido para decidir o destino.", "estimatedMinutes": 20, "difficulty": "intermediate", "objectives": ["Improvisar horizontalmente.", "Criar motivos com repetição e variação."],
+          "blocks": [
+            { "id": "timer-one-string", "type": "timer", "required": true, "content": { "durationSeconds": 120, "title": "Improvisação em uma corda", "instructions": "Use apenas a primeira corda em A menor pentatônica; deixe espaço entre as frases." } },
+            { "id": "self-one-string", "type": "self-assessment", "required": true, "content": { "prompt": "Minhas frases tiveram direção mesmo sem mudar de corda?", "scale": [{ "value": 1, "label": "Soaram como exercício" }, { "value": 2, "label": "Alguns motivos apareceram" }, { "value": 3, "label": "Ouvi destinos claros" }, { "value": 4, "label": "Contei uma história" }] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["timer-one-string", "self-one-string"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-major-scale", "type": "module", "order": 5, "title": "Escala maior e harmonia", "summary": "Integre graus, intervalos, acordes do campo e linhas melódicas.",
+      "learningObjectives": ["Construir a escala por tons e semitons.", "Harmonizar os sete graus.", "Criar frases que revelam o acorde."], "prerequisites": [{ "type": "module", "id": "module-pentatonics", "requirement": "completed" }],
+      "units": [{ "id": "unit-major-harmony", "type": "unit", "title": "Uma escala, sete funções", "lessons": [
+        {
+          "id": "lesson-major-scale-degrees", "type": "lesson", "title": "Ouça cada grau contra a tônica", "subtitle": "A fórmula ganha vida quando cada nota tem atração e repouso próprios.", "estimatedMinutes": 26, "difficulty": "intermediate", "objectives": ["Cantar os sete graus.", "Localizar tensões e repousos."],
+          "blocks": [
+            { "id": "fretboard-g-major", "type": "fretboard", "content": { "title": "G maior pelo braço", "tonic": "G", "fretRange": { "from": 2, "to": 14 }, "collection": { "type": "scale", "referenceId": "scale-major" }, "display": { "labelMode": "degree", "rootEmphasis": true }, "controls": { "allowLabelModeChange": true, "allowPlayback": true } } },
+            { "id": "practice-major-drone", "type": "practice", "required": true, "content": { "title": "Graus contra um drone", "durationMinutes": 9, "instructions": ["Sustente a tônica G.", "Toque e cante cada grau.", "Classifique tensão e repouso.", "Crie uma frase terminando na terça."], "successCriteria": ["Cantar antes de tocar.", "Distinguir 4 e 7 como tensões fortes.", "Resolver intencionalmente."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-major-drone"] }
+        },
+        {
+          "id": "lesson-diatonic-chords", "type": "lesson", "title": "Harmonize a escala e siga os acordes", "subtitle": "Escala e campo harmônico são duas leituras do mesmo conjunto de notas.", "estimatedMinutes": 34, "difficulty": "intermediate", "objectives": ["Construir as tríades diatônicas.", "Alvejar terças em uma progressão."],
+          "blocks": [
+            { "id": "table-diatonic-triads", "type": "table", "content": { "columns": [{ "key": "degree", "label": "Grau" }, { "key": "quality", "label": "Qualidade" }, { "key": "c", "label": "Em C" }], "rows": [{ "degree": "I", "quality": "maior", "c": "C" }, { "degree": "ii", "quality": "menor", "c": "Dm" }, { "degree": "iii", "quality": "menor", "c": "Em" }, { "degree": "IV", "quality": "maior", "c": "F" }, { "degree": "V", "quality": "maior", "c": "G" }, { "degree": "vi", "quality": "menor", "c": "Am" }, { "degree": "vii°", "quality": "diminuta", "c": "B°" }] } },
+            { "id": "quiz-diatonic-quality", "type": "quiz", "required": true, "content": { "questions": [{ "id": "question-sixth-chord", "type": "single-choice", "prompt": "Qual é a qualidade da tríade do sexto grau?", "options": [{ "id": "major", "label": "Maior" }, { "id": "minor", "label": "Menor" }, { "id": "diminished", "label": "Diminuta" }], "correctOptionIds": ["minor"] }], "passingScore": 80 } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["quiz-diatonic-quality"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-technique", "type": "module", "order": 6, "title": "Técnica sem tensão", "summary": "Desenvolva coordenação, articulação e tempo preservando som e liberdade física.",
+      "learningObjectives": ["Diagnosticar tensão antes da falha.", "Sincronizar mãos em subdivisões.", "Usar dinâmica e articulação conscientemente."], "prerequisites": [{ "type": "module", "id": "module-major-scale", "requirement": "completed" }],
+      "units": [{ "id": "unit-technique-control", "type": "unit", "title": "Controle antes da velocidade", "lessons": [
+        {
+          "id": "lesson-relaxed-synchronization", "type": "lesson", "title": "Sincronize as mãos sem acumular tensão", "subtitle": "O andamento limpo é aquele em que respiração, som e movimento permanecem disponíveis.", "estimatedMinutes": 25, "difficulty": "intermediate", "objectives": ["Encontrar um andamento realmente limpo.", "Detectar tensão em ombro, polegar e mandíbula."],
+          "blocks": [
+            { "id": "metronome-synchronization", "type": "metronome", "content": { "initialBpm": 60, "minimumBpm": 40, "maximumBpm": 180, "accentPattern": [1, 0, 0, 0], "subdivision": "sixteenth", "allowTapTempo": true } },
+            { "id": "practice-synchronization", "type": "practice", "required": true, "content": { "title": "Rajadas com recuperação", "durationMinutes": 8, "tempo": { "start": 60, "minimum": 40, "maximum": 160, "increment": 2 }, "instructions": ["Toque uma rajada de quatro notas.", "Pare e solte completamente a mão.", "Repita com o mesmo som.", "Suba 2 bpm apenas após três repetições limpas."], "successCriteria": ["Ataques simultâneos.", "Volume uniforme.", "Respiração contínua.", "Ausência de tensão residual."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-synchronization"] }
+        },
+        {
+          "id": "lesson-articulation-dynamics", "type": "lesson", "title": "Faça articulação e dinâmica dizerem algo", "subtitle": "Palhetada, legato, abafamento e acento são escolhas de fraseado.", "estimatedMinutes": 24, "difficulty": "intermediate", "objectives": ["Tocar o mesmo motivo com três articulações.", "Controlar crescendo e decrescendo."],
+          "blocks": [
+            { "id": "comparison-articulation", "type": "comparison", "content": { "layout": "side-by-side", "items": [{ "label": "Tudo igual", "description": "Ataques e volumes sem hierarquia", "tablature": "> > > >" }, { "label": "Frase articulada", "description": "Acentos revelam direção", "tablature": "> · · >", "highlighted": true }] } },
+            { "id": "practice-articulation", "type": "practice", "required": true, "content": { "title": "Uma frase, três vozes", "durationMinutes": 8, "instructions": ["Toque só com palhetada.", "Toque com legato.", "Misture articulações e desenhe a dinâmica."], "successCriteria": ["As três versões soam distintas.", "A pulsação permanece estável.", "A dinâmica tem ponto culminante."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-articulation"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-arpeggios", "type": "module", "order": 7, "title": "Arpejos e notas-alvo", "summary": "Converta estruturas de acorde em linhas que atravessam mudanças harmônicas.",
+      "learningObjectives": ["Mapear arpejos de tríade e tétrade.", "Resolver em notas específicas do acorde.", "Usar aproximações cromáticas."], "prerequisites": [{ "type": "module", "id": "module-technique", "requirement": "completed" }],
+      "units": [{ "id": "unit-arpeggio-lines", "type": "unit", "title": "Acordes em movimento", "lessons": [
+        {
+          "id": "lesson-seventh-arpeggios", "type": "lesson", "title": "Veja tétrades como linhas, não desenhos", "subtitle": "Um arpejo aponta para o acorde; ritmo e direção fazem dele uma frase.", "estimatedMinutes": 31, "difficulty": "advanced", "objectives": ["Conectar arpejos de Cmaj7, Am7, Dm7 e G7.", "Manter consciência dos graus."],
+          "blocks": [
+            { "id": "fretboard-cmaj7-arpeggio", "type": "fretboard", "content": { "title": "Cmaj7 · notas do acorde", "tonic": "C", "fretRange": { "from": 3, "to": 15 }, "collection": { "type": "arpeggio", "formula": ["1", "3", "5", "7"] }, "display": { "labelMode": "degree", "rootEmphasis": true }, "controls": { "allowLabelModeChange": true, "allowPlayback": true } } },
+            { "id": "tab-arpeggio-line", "type": "tablature", "content": { "title": "Linha ii–V–I", "instrument": "guitar", "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"], "timeSignature": "4/4", "tempo": 72, "text": "e|-----------7-8--|\nB|------6-8-------|\nG|--5-7-----------|\n   Dm7  G7  Cmaj7" } },
+            { "id": "practice-arpeggio-changes", "type": "practice", "required": true, "content": { "title": "Terças como notas-alvo", "durationMinutes": 10, "instructions": ["Toque só as terças de ii–V–I.", "Aproxime cada terça por semitom.", "Complete com outras notas do arpejo.", "Varie o ritmo."], "successCriteria": ["A harmonia é audível sem acompanhamento.", "A chegada coincide com a troca de acorde.", "O ritmo não soa mecânico."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-arpeggio-changes"] }
+        },
+        {
+          "id": "lesson-chromatic-enclosures", "type": "lesson", "title": "Cerque notas-alvo cromaticamente", "subtitle": "Notas de fora ganham sentido quando o destino harmônico é inequívoco.", "estimatedMinutes": 27, "difficulty": "advanced", "objectives": ["Criar aproximações acima e abaixo.", "Resolver cromatismos no tempo forte."],
+          "blocks": [
+            { "id": "callout-chromatic-context", "type": "callout", "content": { "variant": "tip", "title": "O destino explica o caminho", "body": "Uma aproximação cromática funciona quando a nota-alvo e o momento da chegada são claros." } },
+            { "id": "practice-enclosures", "type": "practice", "required": true, "content": { "title": "Acima, abaixo, destino", "durationMinutes": 9, "instructions": ["Escolha a terça de cada acorde.", "Toque semitom acima, semitom abaixo e alvo.", "Desloque o ritmo.", "Misture com silêncio."], "successCriteria": ["Resolver no tempo planejado.", "Ouvir o alvo antes da aproximação.", "Criar ao menos três variações rítmicas."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-enclosures"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-modes", "type": "module", "order": 8, "title": "Modos por som e harmonia", "summary": "Aprenda cada modo pelo acorde, pela nota característica e pela comparação sonora.",
+      "learningObjectives": ["Relacionar modos à harmonia que os revela.", "Ouvir notas características.", "Improvisar sem recitar shapes."], "prerequisites": [{ "type": "module", "id": "module-arpeggios", "requirement": "completed" }],
+      "units": [{ "id": "unit-modal-colors", "type": "unit", "title": "A cor está na relação", "lessons": [
+        {
+          "id": "lesson-dorian-characteristic", "type": "lesson", "title": "Faça a sexta maior revelar o dórico", "subtitle": "O modo aparece sobre uma harmonia compatível quando a nota característica é tratada com intenção.", "estimatedMinutes": 32, "difficulty": "advanced", "objectives": ["Diferenciar A eólio de A dórico.", "Aplicar F# sobre Am7–D7."],
+          "blocks": [
+            { "id": "comparison-dorian-aeolian", "type": "comparison", "content": { "layout": "side-by-side", "title": "Uma nota muda a paisagem", "items": [{ "label": "A eólio", "formula": ["1", "2", "b3", "4", "5", "b6", "b7"], "notes": ["A", "B", "C", "D", "E", "F", "G"] }, { "label": "A dórico", "formula": ["1", "2", "b3", "4", "5", "6", "b7"], "notes": ["A", "B", "C", "D", "E", "F#", "G"], "highlighted": true }] } },
+            { "id": "audio-dorian-color", "type": "audio", "content": { "assetId": "asset-dorian-tone", "title": "A sexta maior em contexto", "transcript": "Ouça a tensão luminosa do F# antes de resolver em E.", "loop": { "enabled": true, "startSeconds": 0, "endSeconds": 3 }, "playbackRates": [0.5, 0.75, 1] } },
+            { "id": "backing-dorian-vamp", "type": "backing-track", "content": { "assetId": "asset-dorian-vamp", "title": "Vamp Am7 – D7", "key": "A", "tempo": 90, "timeSignature": "4/4", "chords": [{ "symbol": "Am7", "bars": 2 }, { "symbol": "D7", "bars": 2 }], "loop": true, "controls": { "tempo": true, "chordDisplay": true, "countIn": true } } },
+            { "id": "practice-dorian-color", "type": "practice", "required": true, "content": { "title": "Faça a nota característica aparecer", "durationMinutes": 10, "instructions": ["Improvise sem F ou F#.", "Adicione F natural.", "Troque por F#.", "Crie frases que destacam F# e resolvem em E."], "successCriteria": ["Ouvir a diferença entre F e F#.", "Encontrar F# em três regiões.", "Usar a nota sem frase decorada."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-dorian-color"] }
+        },
+        {
+          "id": "lesson-mixolydian-dominant", "type": "lesson", "title": "Ouça a sétima menor sobre o dominante", "subtitle": "Mixolídio nasce do acorde maior com sétima menor e da atração que ele cria.", "estimatedMinutes": 28, "difficulty": "advanced", "objectives": ["Relacionar mixolídio ao acorde 7.", "Resolver b7 em 3 do acorde seguinte."],
+          "blocks": [
+            { "id": "fretboard-a-mixolydian", "type": "fretboard", "content": { "title": "A mixolídio", "tonic": "A", "fretRange": { "from": 4, "to": 16 }, "collection": { "type": "mode", "referenceId": "mode-mixolydian" }, "display": { "labelMode": "degree", "emphasizeDegrees": ["1", "3", "b7"] }, "controls": { "allowLabelModeChange": true, "allowPlayback": true } } },
+            { "id": "practice-mixolydian-resolution", "type": "practice", "required": true, "content": { "title": "b7 resolve em 3", "durationMinutes": 9, "instructions": ["Sustente G sobre A7.", "Ouça a tensão.", "Resolva G em F# quando chegar Dmaj7.", "Crie quatro ritmos para a resolução."], "successCriteria": ["Ouvir a troca harmônica.", "Atingir as notas no tempo certo.", "Variar ritmo e registro."] } },
+            { "id": "self-modal-intention", "type": "self-assessment", "required": true, "content": { "prompt": "Consigo produzir a cor modal deliberadamente?", "scale": [{ "value": 1, "label": "Ainda ouço só a escala" }, { "value": 2, "label": "Reconheço quando ouço" }, { "value": 3, "label": "Produzo com preparação" }, { "value": 4, "label": "Aplico espontaneamente" }] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-mixolydian-resolution", "self-modal-intention"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-rhythm", "type": "module", "order": 9, "title": "Ritmo, subdivisão e groove", "summary": "Faça o tempo respirar e use deslocamento, acento e silêncio como material musical.",
+      "learningObjectives": ["Internalizar subdivisões.", "Deslocar motivos sem perder o pulso.", "Construir groove com silêncio."], "prerequisites": [{ "type": "module", "id": "module-modes", "requirement": "completed" }],
+      "units": [{ "id": "unit-rhythm-language", "type": "unit", "title": "O tempo como linguagem", "lessons": [
+        {
+          "id": "lesson-subdivision-grid", "type": "lesson", "title": "Mantenha a grade quando o metrônomo some", "subtitle": "O clique é uma referência; o pulso precisa continuar dentro do corpo.", "estimatedMinutes": 24, "difficulty": "advanced", "objectives": ["Alternar colcheias, tercinas e semicolcheias.", "Manter pulso com cliques espaçados."],
+          "blocks": [
+            { "id": "metronome-gap-click", "type": "metronome", "content": { "initialBpm": 72, "minimumBpm": 40, "maximumBpm": 160, "accentPattern": [1, 0, 0, 0], "subdivision": "quarter", "allowTapTempo": true } },
+            { "id": "tab-rhythm-cell", "type": "tablature", "content": { "title": "Uma nota, três subdivisões", "instrument": "guitar", "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"], "timeSignature": "4/4", "tempo": 72, "text": "e|--5-5--5-5-5--5-5-5-5--|\n    1&   1-trip-let  1e&a" } },
+            { "id": "practice-subdivision", "type": "practice", "required": true, "content": { "title": "Trocas sem quebrar o pulso", "durationMinutes": 8, "tempo": { "start": 72, "minimum": 40, "maximum": 140, "increment": 2 }, "instructions": ["Toque um compasso de colcheias.", "Passe para tercinas.", "Passe para semicolcheias.", "Volte sem acelerar."], "successCriteria": ["Primeiro ataque coincide com o pulso.", "Volume uniforme.", "Transições sem pausa."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-subdivision"] }
+        },
+        {
+          "id": "lesson-rhythmic-motifs", "type": "lesson", "title": "Desloque motivos e preserve o groove", "subtitle": "Poucas notas ficam interessantes quando o ritmo cria pergunta, resposta e espaço.", "estimatedMinutes": 26, "difficulty": "advanced", "objectives": ["Deslocar um motivo pela semicolcheia.", "Criar respostas com silêncio."],
+          "blocks": [
+            { "id": "timer-rhythm-motif", "type": "timer", "content": { "durationSeconds": 90, "title": "Um motivo, quatro posições", "instructions": "Repita três notas começando em cada semicolcheia do pulso." } },
+            { "id": "practice-rhythm-motif", "type": "practice", "required": true, "content": { "title": "Pergunta, espaço, resposta", "durationMinutes": 8, "instructions": ["Crie um motivo de três notas.", "Repita deslocado.", "Deixe um compasso de silêncio.", "Responda com outra articulação."], "successCriteria": ["Pulso permanece audível.", "Silêncio tem duração intencional.", "Resposta preserva identidade do motivo."] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-rhythm-motif"] }
+        }
+      ] }]
+    },
+    {
+      "id": "module-vocabulary", "type": "module", "order": 10, "title": "Vocabulário e voz própria", "summary": "Transcreva, transforme e integre ideias até que deixem de soar emprestadas.",
+      "learningObjectives": ["Transcrever frases pelo ouvido.", "Extrair princípios em vez de copiar licks.", "Criar variações rítmicas, harmônicas e expressivas."], "prerequisites": [{ "type": "module", "id": "module-rhythm", "requirement": "completed" }],
+      "units": [{ "id": "unit-vocabulary-integration", "type": "unit", "title": "Ouvir, absorver, transformar", "lessons": [
+        {
+          "id": "lesson-transcription-process", "type": "lesson", "title": "Transcreva primeiro com a voz", "subtitle": "O instrumento confirma uma ideia que o ouvido já compreendeu.", "estimatedMinutes": 30, "difficulty": "advanced", "objectives": ["Cantar uma frase antes de procurá-la.", "Anotar ritmo, graus e articulação."],
+          "blocks": [
+            { "id": "audio-transcription-phrase", "type": "audio", "content": { "assetId": "asset-transcription-phrase", "title": "Frase curta para transcrição", "transcript": "Ouça três vezes sem tocar. Cante o contorno e só depois procure as notas.", "loop": { "enabled": true, "startSeconds": 0, "endSeconds": 3 }, "playbackRates": [0.5, 0.75, 1] } },
+            { "id": "checklist-transcription", "type": "checklist", "required": true, "content": { "title": "Processo de transcrição", "items": [{ "id": "sing", "label": "Consigo cantar a frase completa." }, { "id": "rhythm", "label": "Bati o ritmo sem instrumento." }, { "id": "degrees", "label": "Identifiquei graus e notas-alvo." }, { "id": "articulation", "label": "Reproduzi articulação e dinâmica." }] } }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["checklist-transcription"] }
+        },
+        {
+          "id": "lesson-vocabulary-transformation", "type": "lesson", "title": "Transforme vocabulário em linguagem pessoal", "subtitle": "Uma frase passa a ser sua quando você entende o princípio e consegue reconstruí-la em outros contextos.", "estimatedMinutes": 35, "difficulty": "advanced", "objectives": ["Criar dez variações de uma ideia.", "Aplicar o princípio em outra harmonia."],
+          "blocks": [
+            { "id": "callout-vocabulary-copy", "type": "callout", "content": { "variant": "listen-for", "title": "Procure o princípio", "body": "É a antecipação? O contorno? A aproximação cromática? O acento? Nomeie o que faz a frase funcionar." } },
+            { "id": "practice-ten-variations", "type": "practice", "required": true, "content": { "title": "Dez variações honestas", "durationMinutes": 15, "instructions": ["Mude o final.", "Desloque o ritmo.", "Inverta o contorno.", "Troque articulação.", "Aplique sobre outro acorde.", "Combine duas variações."], "successCriteria": ["Cada variação preserva um princípio reconhecível.", "Pelo menos três soam naturais.", "Uma funciona em nova tonalidade.", "A execução mantém relaxamento e intenção."] } },
+            { "id": "quiz-course-integration", "type": "quiz", "required": true, "content": { "questions": [{ "id": "question-musical-mastery", "type": "multiple-choice", "prompt": "Quais evidências indicam domínio musical, além de BPM?", "options": [{ "id": "accuracy", "label": "Precisão" }, { "id": "relaxation", "label": "Relaxamento" }, { "id": "hearing", "label": "Audição e intenção" }, { "id": "speed-only", "label": "Somente velocidade máxima" }], "correctOptionIds": ["accuracy", "relaxation", "hearing"] }], "passingScore": 80 } },
+            { "id": "divider-course-close", "type": "divider" }
+          ], "completion": { "strategy": "all-required", "requiredBlockIds": ["practice-ten-variations", "quiz-course-integration"] }
+        }
+      ] }]
+    }
+  ],
+  "assets": [
+    { "id": "asset-dorian-tone", "type": "audio", "src": "generated://tone/dorian-sixth", "mimeType": "audio/x-forma-synth", "title": "Sexta maior dórica", "durationSeconds": 3, "license": { "type": "original", "attribution": null } },
+    { "id": "asset-dorian-vamp", "type": "audio", "src": "generated://vamp/am7-d7", "mimeType": "audio/x-forma-synth", "title": "Vamp Am7–D7", "durationSeconds": 180, "license": { "type": "original", "attribution": null } },
+    { "id": "asset-transcription-phrase", "type": "audio", "src": "generated://phrase/transcription-01", "mimeType": "audio/x-forma-synth", "title": "Frase para transcrição", "durationSeconds": 3, "license": { "type": "original", "attribution": null } }
+  ],
+  "migrations": [{ "fromCourseVersion": "0.1.0", "toCourseVersion": "1.0.0", "idMappings": {}, "removedIds": [] }]
+}
